@@ -1,0 +1,57 @@
+---
+config:
+  theme: neutral
+---
+classDiagram
+    direction TB
+    class Movie {
+        +int id
+        +String title
+        +String originalTitle
+        +String overview
+        +String? posterPath
+        +String? backdropPath
+        +DateTime? releaseDate
+        +double voteAverage
+        +int voteCount
+        +List~int~ genreIds
+    }
+    class Genre {
+        +int id
+        +String name
+    }
+    class MovieDetails {
+        +Movie movie
+        +List~Genre~ genres
+        +int? runtimeMinutes
+    }
+    class MoviePage {
+        +List~Movie~ movies
+        +int page
+        +int totalPages
+        +int totalResults
+        +int? pageLimit
+        +int lastAccessiblePage
+        +bool hasNextPage
+        +int? nextPage
+    }
+    class MovieRepository {
+        <<interface>>
+        +fetchPopular(int page, String language) Future~MoviePage~
+        +searchMovies(String query, int page, String language) Future~MoviePage~
+        +fetchDetails(int movieId, String language) Future~MovieDetails~
+    }
+    class FavoritesRepository {
+        <<interface>>
+        +loadFavorites() Future~MovieList~
+        +addFavorite(Movie movie) Future~void~
+        +removeFavorite(int movieId) Future~void~
+    }
+    MoviePage --> "0..*" Movie : movies
+    MovieDetails --> "1" Movie : movie
+    MovieDetails --> "0..*" Genre : genres
+    MovieRepository ..> MoviePage : returns
+    MovieRepository ..> MovieDetails : returns
+    FavoritesRepository ..> Movie : uses
+    note for FavoritesRepository "MovieList обозначает List&lt;Movie&gt; (сокращение только на диаграмме)"
+    note for MoviePage "lastAccessiblePage, hasNextPage и nextPage — вычисляемые геттеры"

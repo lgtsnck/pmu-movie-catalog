@@ -1,0 +1,41 @@
+classDiagram
+  class Genre {
+    <<class>>
+    📁 genre.dart
+  }
+  class Movie {
+    <<class>>
+    📁 movie.dart
+  }
+  class MovieDetails {
+    <<class>>
+    📁 movie_details.dart
+  }
+  class MoviePage {
+    <<class>>
+    📁 movie_page.dart
+    int lastAccessiblePage()
+    bool hasNextPage()
+    int? nextPage()
+  }
+  class FavoritesRepository {
+    <<interface>>
+    📁 favorites_repository.dart
+    Future<List<Movie>> loadFavorites()
+    Future<void> addFavorite(Movie movie)
+    Future<void> removeFavorite(int movieId)
+  }
+  class MovieRepository {
+    <<interface>>
+    📁 movie_repository.dart
+    Future<MoviePage> fetchPopular(page, language)
+    Future<MoviePage> searchMovies(query, page, language)
+    Future<MovieDetails> fetchDetails(movieId, language)
+  }
+
+  FavoritesRepository --> Movie : uses
+  MovieDetails --> Genre : uses
+  MovieDetails --> Movie : uses
+  MoviePage --> Movie : uses
+  MovieRepository --> MovieDetails : uses
+  MovieRepository --> MoviePage : uses

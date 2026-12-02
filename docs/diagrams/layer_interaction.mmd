@@ -1,0 +1,21 @@
+---
+config:
+  theme: neutral
+---
+sequenceDiagram
+    actor U as Пользователь
+    participant UI as Presentation / UI
+    participant B as Presentation / BLoC
+    participant R as Data / MovieRepository implementation
+    participant API as TMDB API
+    Note over B,R: Контракт MovieRepository определён в Domain
+    Note over UI,API: Целевой сценарий, интеграция ещё не реализована
+    U->>UI: Открывает каталог
+    UI->>B: Запросить первую страницу
+    B->>R: fetchPopular(page: 1, language)
+    R->>API: GET /3/movie/popular
+    API-->>R: JSON
+    Note over R: DTO → MoviePage и Movie
+    R-->>B: MoviePage
+    B-->>UI: Состояние с данными
+    UI-->>U: Карточки фильмов

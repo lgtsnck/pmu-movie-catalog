@@ -1,0 +1,26 @@
+---
+config:
+  theme: neutral
+---
+erDiagram
+    MOVIE }o--o{ GENRE : "относится к"
+    MOVIE ||--o| FAVORITE : "отмечен"
+    MOVIE {
+        int id PK
+        string title
+        string originalTitle
+        string overview
+        string posterPath "nullable"
+        string backdropPath "nullable"
+        date releaseDate "nullable"
+        double voteAverage
+        int voteCount
+        int runtimeMinutes "nullable, details"
+    }
+    GENRE {
+        int id PK
+        string name
+    }
+    FAVORITE {
+        int movieId PK, FK "планируется"
+    }
