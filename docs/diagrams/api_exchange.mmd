@@ -1,0 +1,30 @@
+---
+config:
+  theme: neutral
+---
+sequenceDiagram
+    participant C as Потребитель
+    participant R as TmdbMovieRepository
+    participant S as TmdbRemoteDataSource
+    participant H as Dio
+    participant A as TMDB API
+    participant M as MovieMapper
+    C->>R: fetchPopular(page: 1, language: ru-RU)
+    R->>R: Проверка номера страницы
+    R->>S: fetchPopular(page, language)
+    S->>H: get(movie/popular, queryParameters)
+    H->>A: GET /3/movie/popular
+    alt Корректный ответ
+        A-->>H: HTTP 200 и JSON
+        H-->>S: Response
+        S->>S: TmdbMoviePageDto.fromJson()
+        S-->>R: TmdbMoviePageDto
+        R->>M: toPage(dto, pageLimit: 500)
+        M-->>R: MoviePage
+        R-->>C: MoviePage
+    else Сетевой сбой или недопустимый ответ
+        H-->>S: Ошибка или некорректные данные
+        S-->>R: Исключение
+        R->>R: Классификация ошибки
+        R-->>C: MovieRepositoryException
+    end

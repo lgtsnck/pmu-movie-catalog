@@ -9,7 +9,7 @@ sequenceDiagram
     participant R as Data / MovieRepository implementation
     participant API as TMDB API
     Note over B,R: Контракт MovieRepository определён в Domain
-    Note over UI,API: Целевой сценарий, интеграция ещё не реализована
+    Note over UI,API: Data реализован, UI и BLoC проектируются
     U->>UI: Открывает каталог
     UI->>B: Запросить первую страницу
     B->>R: fetchPopular(page: 1, language)

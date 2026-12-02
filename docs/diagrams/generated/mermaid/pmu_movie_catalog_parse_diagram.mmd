@@ -1,4 +1,58 @@
 classDiagram
+  class AppConfig {
+    <<class>>
+    📁 app_config.dart
+  }
+  class TmdbRemoteDataSource {
+    <<class>>
+    📁 tmdb_remote_data_source.dart
+    Future<TmdbMoviePageDto> fetchPopular(page, language)
+    Future<TmdbMoviePageDto> searchMovies(query, page, language)
+    Future<TmdbMovieDetailsDto> fetchDetails(movieId, language)
+    Future<Map<String, dynamic>> _get(String path, Map<String, dynamic> query)
+  }
+  class TmdbGenreDto {
+    <<class>>
+    📁 tmdb_genre_dto.dart
+  }
+  class TmdbMovieDetailsDto {
+    <<class>>
+    📁 tmdb_movie_details_dto.dart
+  }
+  class TmdbMovieDto {
+    <<class>>
+    📁 tmdb_movie_dto.dart
+  }
+  class TmdbMoviePageDto {
+    <<class>>
+    📁 tmdb_movie_page_dto.dart
+  }
+  class MovieMapper {
+    <<abstract>>
+    📁 movie_mapper.dart
+    Movie toMovie(TmdbMovieDto dto)
+    MovieDetails toDetails(TmdbMovieDetailsDto dto)
+    MoviePage toPage(TmdbMoviePageDto dto, pageLimit)
+    DateTime? _parseDate(String? value)
+  }
+  class MockMovieRepository {
+    <<class>>
+    📁 mock_movie_repository.dart
+    Future<MoviePage> fetchPopular(page, language)
+    Future<MoviePage> searchMovies(query, page, language)
+    Future<MovieDetails> fetchDetails(movieId, language)
+    MoviePage _paginate(List<Movie> movies, int page)
+  }
+  class TmdbMovieRepository {
+    <<class>>
+    📁 tmdb_movie_repository.dart
+    Future<MoviePage> fetchPopular(page, language)
+    Future<MoviePage> searchMovies(query, page, language)
+    Future<MovieDetails> fetchDetails(movieId, language)
+    void _validatePage(int page)
+    Future<T> _load(Future<T> Function() action)
+    MovieRepositoryException _mapDioError(DioException error)
+  }
   class Genre {
     <<class>>
     📁 genre.dart
@@ -18,6 +72,15 @@ classDiagram
     bool hasNextPage()
     int? nextPage()
   }
+  class MovieFailureKind {
+    <<enumeration>>
+    📁 movie_repository_exception.dart
+  }
+  class MovieRepositoryException {
+    <<class>>
+    📁 movie_repository_exception.dart
+    String toString()
+  }
   class FavoritesRepository {
     <<interface>>
     📁 favorites_repository.dart
@@ -32,10 +95,35 @@ classDiagram
     Future<MoviePage> searchMovies(query, page, language)
     Future<MovieDetails> fetchDetails(movieId, language)
   }
+  class Exception {
+    <<interface>>
+    📁 dart:core
+  }
 
+  Exception <|.. MovieRepositoryException : implements
   FavoritesRepository --> Movie : uses
+  MockMovieRepository --> Movie : uses
+  MockMovieRepository --> MovieDetails : uses
+  MockMovieRepository --> MoviePage : uses
   MovieDetails --> Genre : uses
   MovieDetails --> Movie : uses
+  MovieMapper --> Movie : uses
+  MovieMapper --> MovieDetails : uses
+  MovieMapper --> MoviePage : uses
+  MovieMapper --> TmdbMovieDetailsDto : uses
+  MovieMapper --> TmdbMovieDto : uses
+  MovieMapper --> TmdbMoviePageDto : uses
   MoviePage --> Movie : uses
   MovieRepository --> MovieDetails : uses
   MovieRepository --> MoviePage : uses
+  MovieRepository <|.. MockMovieRepository : implements
+  MovieRepository <|.. TmdbMovieRepository : implements
+  MovieRepositoryException --> MovieFailureKind : uses
+  TmdbMovieDetailsDto --> TmdbGenreDto : uses
+  TmdbMoviePageDto --> TmdbMovieDto : uses
+  TmdbMovieRepository --> MovieDetails : uses
+  TmdbMovieRepository --> MoviePage : uses
+  TmdbMovieRepository --> MovieRepositoryException : uses
+  TmdbMovieRepository --> TmdbRemoteDataSource : uses
+  TmdbRemoteDataSource --> TmdbMovieDetailsDto : uses
+  TmdbRemoteDataSource --> TmdbMoviePageDto : uses

@@ -1,0 +1,71 @@
+---
+config:
+  theme: neutral
+---
+classDiagram
+    direction TB
+    class MovieRepository {
+        <<interface>>
+        +fetchPopular(int page, String language) Future~MoviePage~
+        +searchMovies(String query, int page, String language) Future~MoviePage~
+        +fetchDetails(int movieId, String language) Future~MovieDetails~
+    }
+    class TmdbMovieRepository {
+        -TmdbRemoteDataSource _source
+        +fetchPopular(page, language) Future~MoviePage~
+        +searchMovies(query, page, language) Future~MoviePage~
+        +fetchDetails(movieId, language) Future~MovieDetails~
+        -_validatePage(int page) void
+        -_load(action) Future~T~
+        -_mapDioError(DioException error) MovieRepositoryException
+    }
+    class MockMovieRepository {
+        -List~Movie~ _movies
+        -int _pageSize$
+        +fetchPopular(page, language) Future~MoviePage~
+        +searchMovies(query, page, language) Future~MoviePage~
+        +fetchDetails(movieId, language) Future~MovieDetails~
+        -_paginate(movies, page) MoviePage
+    }
+    class TmdbRemoteDataSource {
+        -Dio _client
+        +int maxPage$
+        +fetchPopular(page, language) Future~TmdbMoviePageDto~
+        +searchMovies(query, page, language) Future~TmdbMoviePageDto~
+        +fetchDetails(movieId, language) Future~TmdbMovieDetailsDto~
+        -_get(path, query) Future~JsonObject~
+    }
+    class MovieMapper {
+        +toMovie(TmdbMovieDto dto) Movie$
+        +toDetails(TmdbMovieDetailsDto dto) MovieDetails$
+        +toPage(dto, pageLimit) MoviePage$
+        -_parseDate(String? value) DateTime?$
+    }
+    class MovieRepositoryException {
+        +MovieFailureKind kind
+        +int? statusCode
+        +toString() String
+    }
+    class MovieFailureKind {
+        <<enumeration>>
+        network
+        timeout
+        unauthorized
+        forbidden
+        notFound
+        rateLimited
+        server
+        invalidResponse
+        cancelled
+        unexpected
+    }
+    class Dio
+    MovieRepository <|.. TmdbMovieRepository
+    MovieRepository <|.. MockMovieRepository
+    TmdbMovieRepository --> TmdbRemoteDataSource : source
+    TmdbRemoteDataSource --> Dio : client
+    TmdbMovieRepository ..> MovieMapper : maps
+    TmdbMovieRepository ..> MovieRepositoryException : throws
+    MockMovieRepository ..> MovieRepositoryException : throws
+    MovieRepositoryException --> MovieFailureKind : kind
+    note for TmdbRemoteDataSource "JsonObject обозначает Map&lt;String, dynamic&gt;"

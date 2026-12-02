@@ -1,0 +1,47 @@
+---
+config:
+  theme: neutral
+---
+classDiagram
+    direction TB
+    class TmdbMoviePageDto {
+        +int page
+        +int totalPages
+        +int totalResults
+        +List~TmdbMovieDto~ results
+        +fromJson(json) TmdbMoviePageDto
+    }
+    class TmdbMovieDto {
+        +int id
+        +String title
+        +String originalTitle
+        +String overview
+        +double voteAverage
+        +int voteCount
+        +List~int~ genreIds
+        +String? posterPath
+        +String? backdropPath
+        +String? releaseDate
+        +fromJson(json) TmdbMovieDto
+    }
+    class TmdbMovieDetailsDto {
+        +int id
+        +String title
+        +String originalTitle
+        +String overview
+        +double voteAverage
+        +int voteCount
+        +List~TmdbGenreDto~ genres
+        +String? posterPath
+        +String? backdropPath
+        +String? releaseDate
+        +int? runtime
+        +fromJson(json) TmdbMovieDetailsDto
+    }
+    class TmdbGenreDto {
+        +int id
+        +String name
+        +fromJson(json) TmdbGenreDto
+    }
+    TmdbMoviePageDto --> "0..*" TmdbMovieDto : results
+    TmdbMovieDetailsDto --> "0..*" TmdbGenreDto : genres
