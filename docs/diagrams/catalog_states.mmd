@@ -1,0 +1,33 @@
+---
+config:
+  theme: neutral
+---
+stateDiagram-v2
+    direction TB
+    [*] --> initial
+    initial --> loading : CatalogStarted
+    initial --> loading : Смена языка или обновление
+    loading --> success : Непустая страница
+    loading --> empty : Пустая страница
+    loading --> failure : Ошибка
+    failure --> loading : Повторная попытка
+    initial --> debouncing : Изменение строки
+    success --> debouncing : Изменение строки
+    empty --> debouncing : Изменение строки
+    failure --> debouncing : Изменение строки
+    loading --> debouncing : Изменение строки
+    debouncing --> debouncing : Продолжение ввода
+    debouncing --> loading : Debounce 350 мс
+    debouncing --> loading : Смена языка или обновление
+    success --> loading : Смена языка
+    empty --> loading : Смена языка
+    failure --> loading : Смена языка
+    loading --> loading : Смена языка
+    success --> success : Подгрузка или обновление
+    success --> empty : Обновление вернуло пустую страницу
+    empty --> success : Обновление вернуло фильмы
+    empty --> empty : Пустой ответ или ошибка обновления
+    note right of success
+        CatalogActivity: idle, refreshing, loadingMore
+        Ошибка дополнительной операции сохраняет список
+    end note

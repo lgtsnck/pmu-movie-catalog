@@ -1,0 +1,20 @@
+---
+config:
+  theme: neutral
+---
+sequenceDiagram
+    actor U as Пользователь
+    participant B as CatalogBloc
+    participant R as MovieRepository
+    U->>B: CatalogQueryChanged Old
+    Note over B: Поколение 1, debouncing
+    Note over B: Debounce 350 мс
+    B->>R: searchMovies Old, page 1
+    U->>B: CatalogQueryChanged New
+    Note over B: Поколение 2, debouncing
+    R-->>B: MoviePage для Old
+    Note over B: Поколение 1 неактуально, ответ игнорируется
+    Note over B: Debounce 350 мс после последнего ввода
+    B->>R: searchMovies New, page 1
+    R-->>B: MoviePage для New
+    B-->>U: Актуальное состояние через UI

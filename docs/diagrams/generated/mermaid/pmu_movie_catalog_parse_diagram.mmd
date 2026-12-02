@@ -95,11 +95,116 @@ classDiagram
     Future<MoviePage> searchMovies(query, page, language)
     Future<MovieDetails> fetchDetails(movieId, language)
   }
+  class CatalogBloc {
+    <<class>>
+    📁 catalog_bloc.dart
+    bool _isCurrent(int generation, Emitter<CatalogState> emit)
+    Future<void> _onStarted(CatalogStarted event, Emitter<CatalogState> emit)
+    void _onQueryChanged(CatalogQueryChanged event, Emitter<CatalogState> emit)
+    Future<void> _onSearchRequested(_SearchRequested event, Emitter<CatalogState> emit)
+    Future<void> _onLanguageChanged(CatalogLanguageChanged event, Emitter<CatalogState> emit)
+    Future<void> _onRefresh(CatalogRefreshRequested event, Emitter<CatalogState> emit)
+    Future<MoviePage> _fetch(page, query, language)
+    Future<void> _loadFirst(int generation, Emitter<CatalogState> emit, retainResults)
+    void _failFirst(int generation, Emitter<CatalogState> emit, MovieFailureKind failure, retainResults)
+    Future<void> _onNextPage(CatalogNextPageRequested event, Emitter<CatalogState> emit)
+    List<Movie> _merge(Iterable<Movie> existing, Iterable<Movie> incoming)
+  }
+  class CatalogEvent {
+    <<sealed>>
+    📁 catalog_event.dart
+  }
+  class CatalogStarted {
+    <<class>>
+    📁 catalog_event.dart
+  }
+  class CatalogQueryChanged {
+    <<class>>
+    📁 catalog_event.dart
+  }
+  class CatalogLanguageChanged {
+    <<class>>
+    📁 catalog_event.dart
+  }
+  class CatalogRefreshRequested {
+    <<class>>
+    📁 catalog_event.dart
+  }
+  class CatalogNextPageRequested {
+    <<class>>
+    📁 catalog_event.dart
+  }
+  class _SearchRequested {
+    <<class>>
+    📁 catalog_event.dart
+  }
+  class CatalogStatus {
+    <<enumeration>>
+    📁 catalog_state.dart
+  }
+  class CatalogActivity {
+    <<enumeration>>
+    📁 catalog_state.dart
+  }
+  class CatalogState {
+    <<class>>
+    📁 catalog_state.dart
+    int? nextPage()
+    bool hasNextPage()
+    CatalogState copyWith(status, activity, movies, lastPage, failure)
+    List<Object?> props()
+  }
+  class MovieDetailsBloc {
+    <<class>>
+    📁 movie_details_bloc.dart
+    Future<void> _onRequested(MovieDetailsRequested event, Emitter<MovieDetailsState> emit)
+    void _emitFailure(MovieDetailsRequested event, Emitter<MovieDetailsState> emit, MovieFailureKind failure)
+  }
+  class MovieDetailsEvent {
+    <<sealed>>
+    📁 movie_details_event.dart
+  }
+  class MovieDetailsRequested {
+    <<class>>
+    📁 movie_details_event.dart
+  }
+  class MovieDetailsStatus {
+    <<enumeration>>
+    📁 movie_details_state.dart
+  }
+  class MovieDetailsState {
+    <<class>>
+    📁 movie_details_state.dart
+    List<Object?> props()
+  }
   class Exception {
     <<interface>>
     📁 dart:core
   }
 
+  CatalogBloc --> CatalogLanguageChanged : uses
+  CatalogBloc --> CatalogNextPageRequested : uses
+  CatalogBloc --> CatalogQueryChanged : uses
+  CatalogBloc --> CatalogRefreshRequested : uses
+  CatalogBloc --> CatalogStarted : uses
+  CatalogBloc --> CatalogState : uses
+  CatalogBloc --> Movie : uses
+  CatalogBloc --> MovieFailureKind : uses
+  CatalogBloc --> MoviePage : uses
+  CatalogBloc --> MovieRepository : uses
+  CatalogBloc --> _SearchRequested : uses
+  CatalogEvent <|-- CatalogLanguageChanged : extends
+  CatalogEvent <|-- CatalogNextPageRequested : extends
+  CatalogEvent <|-- CatalogQueryChanged : extends
+  CatalogEvent <|-- CatalogRefreshRequested : extends
+  CatalogEvent <|-- CatalogStarted : extends
+  CatalogEvent <|-- _SearchRequested : extends
+  CatalogState --> CatalogActivity : uses
+  CatalogState --> CatalogState : uses
+  CatalogState --> CatalogStatus : uses
+  CatalogState --> Movie : uses
+  CatalogState --> MovieFailureKind : uses
+  CatalogState --> MoviePage : uses
   Exception <|.. MovieRepositoryException : implements
   FavoritesRepository --> Movie : uses
   MockMovieRepository --> Movie : uses
@@ -107,6 +212,14 @@ classDiagram
   MockMovieRepository --> MoviePage : uses
   MovieDetails --> Genre : uses
   MovieDetails --> Movie : uses
+  MovieDetailsBloc --> MovieDetailsRequested : uses
+  MovieDetailsBloc --> MovieDetailsState : uses
+  MovieDetailsBloc --> MovieFailureKind : uses
+  MovieDetailsBloc --> MovieRepository : uses
+  MovieDetailsEvent <|-- MovieDetailsRequested : extends
+  MovieDetailsState --> MovieDetails : uses
+  MovieDetailsState --> MovieDetailsStatus : uses
+  MovieDetailsState --> MovieFailureKind : uses
   MovieMapper --> Movie : uses
   MovieMapper --> MovieDetails : uses
   MovieMapper --> MoviePage : uses

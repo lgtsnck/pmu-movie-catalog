@@ -1,0 +1,75 @@
+---
+config:
+  theme: neutral
+---
+classDiagram
+    direction TB
+    class CatalogBloc {
+        -MovieRepository _repository
+        -int _generation
+    }
+    class MovieDetailsBloc {
+        -MovieRepository _repository
+    }
+    class CatalogEvent {
+        <<abstract>>
+    }
+    class MovieDetailsEvent {
+        <<abstract>>
+    }
+    class CatalogState {
+        +String language
+        +String query
+        +CatalogStatus status
+        +CatalogActivity activity
+        +List~Movie~ movies
+        +MoviePage? lastPage
+        +MovieFailureKind? failure
+        +int? nextPage
+        +bool hasNextPage
+        +copyWith() CatalogState
+    }
+    class MovieDetailsState {
+        +MovieDetailsStatus status
+        +int? movieId
+        +String? language
+        +MovieDetails? details
+        +MovieFailureKind? failure
+    }
+    class MovieRepository {
+        <<interface>>
+        +fetchPopular()
+        +searchMovies()
+        +fetchDetails()
+    }
+    class CatalogStatus {
+        <<enumeration>>
+        initial
+        debouncing
+        loading
+        success
+        empty
+        failure
+    }
+    class CatalogActivity {
+        <<enumeration>>
+        idle
+        refreshing
+        loadingMore
+    }
+    class MovieDetailsStatus {
+        <<enumeration>>
+        initial
+        loading
+        success
+        failure
+    }
+    CatalogBloc ..> CatalogEvent : handles
+    CatalogBloc --> CatalogState : emits
+    CatalogBloc --> MovieRepository : uses
+    MovieDetailsBloc ..> MovieDetailsEvent : handles
+    MovieDetailsBloc --> MovieDetailsState : emits
+    MovieDetailsBloc --> MovieRepository : uses
+    CatalogState --> CatalogStatus
+    CatalogState --> CatalogActivity
+    MovieDetailsState --> MovieDetailsStatus

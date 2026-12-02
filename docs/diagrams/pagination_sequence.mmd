@@ -1,0 +1,31 @@
+---
+config:
+  theme: neutral
+---
+sequenceDiagram
+    participant UI as Экран каталога
+    participant B as CatalogBloc
+    participant R as MovieRepository
+    UI->>B: CatalogNextPageRequested
+    alt Есть nextPage и activity idle
+        Note over B: Сохранить поколение и установить loadingMore
+        B-->>UI: Список и индикатор подгрузки
+        B->>R: fetchPopular или searchMovies, nextPage
+        opt Повторное событие подгрузки
+            UI->>B: CatalogNextPageRequested
+            Note over B: loadingMore, событие игнорируется
+        end
+        alt Успешный ответ актуального поколения
+            R-->>B: MoviePage
+            Note over B: Проверка номера страницы, объединение по id
+            B-->>UI: Новый список, activity idle
+        else Ошибка актуального поколения
+            R-->>B: Исключение или недопустимый ответ
+            B-->>UI: Прежний список, failure, activity idle
+        else Ответ устаревшего поколения
+            R-->>B: Результат или ошибка
+            Note over B: Результат игнорируется
+        end
+    else Нет страницы или активность не idle
+        Note over B: Запрос не выполняется
+    end
