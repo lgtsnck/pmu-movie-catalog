@@ -159,4 +159,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get configError =>
       'TMDB access is not configured. Check the launch configuration or use USE_MOCK_DATA.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String get aboutDescription => 'Mobile movie catalog';
+
+  @override
+  String get aboutCourse =>
+      'Course project for Mobile Device Programming (UlSTU).';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get dataSource => 'Data source';
+
+  @override
+  String get tmdbDescription =>
+      'Movie information and images are provided by The Movie Database (TMDB).';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String get copyRepository => 'Copy GitHub link';
+
+  @override
+  String get linkCopied => 'Link copied';
+
+  @override
+  String get linkCopyError => 'Could not copy the link.';
+
+  @override
+  String get componentLicenses => 'Component licenses';
 }

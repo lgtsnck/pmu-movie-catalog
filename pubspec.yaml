@@ -76,6 +76,11 @@ flutter:
   generate: true
   uses-material-design: true
 
+  assets:
+    - assets/icons/app_icon.png
+    - assets/branding/tmdb_logo.png
+    - assets/licenses/lucide.txt
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

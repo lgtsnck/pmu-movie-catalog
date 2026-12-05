@@ -183,6 +183,17 @@ classDiagram
     String languageHint()
     String settingsSaveError()
     String configError()
+    String about()
+    String aboutDescription()
+    String aboutCourse()
+    String aboutVersion(String version)
+    String dataSource()
+    String tmdbDescription()
+    String sourceCode()
+    String copyRepository()
+    String linkCopied()
+    String linkCopyError()
+    String componentLicenses()
   }
   class _AppLocalizationsDelegate {
     <<class>>
@@ -241,6 +252,17 @@ classDiagram
     String languageHint()
     String settingsSaveError()
     String configError()
+    String about()
+    String aboutDescription()
+    String aboutCourse()
+    String aboutVersion(String version)
+    String dataSource()
+    String tmdbDescription()
+    String sourceCode()
+    String copyRepository()
+    String linkCopied()
+    String linkCopyError()
+    String componentLicenses()
   }
   class AppLocalizationsRu {
     <<class>>
@@ -292,6 +314,17 @@ classDiagram
     String languageHint()
     String settingsSaveError()
     String configError()
+    String about()
+    String aboutDescription()
+    String aboutCourse()
+    String aboutVersion(String version)
+    String dataSource()
+    String tmdbDescription()
+    String sourceCode()
+    String copyRepository()
+    String linkCopied()
+    String linkCopyError()
+    String componentLicenses()
   }
   class _ConfigurationErrorApp {
     <<class>>
@@ -419,6 +452,12 @@ classDiagram
     <<class>>
     📁 movie_catalog_app.dart
     void dispose()
+    Widget build(BuildContext context)
+  }
+  class AboutScreen {
+    <<class>>
+    📁 about_screen.dart
+    Future<void> _copyRepository(BuildContext context)
     Widget build(BuildContext context)
   }
   class CatalogScreen {

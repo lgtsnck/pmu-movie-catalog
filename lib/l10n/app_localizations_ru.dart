@@ -161,4 +161,41 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get configError =>
       'Не настроен доступ к TMDB. Проверьте конфигурацию запуска или используйте тестовый режим USE_MOCK_DATA.';
+
+  @override
+  String get about => 'О приложении';
+
+  @override
+  String get aboutDescription => 'Мобильный каталог фильмов';
+
+  @override
+  String get aboutCourse =>
+      'Курсовой проект по дисциплине «Программирование мобильных устройств» (УлГТУ).';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Версия $version';
+  }
+
+  @override
+  String get dataSource => 'Источник данных';
+
+  @override
+  String get tmdbDescription =>
+      'Информация о фильмах и изображения предоставляются сервисом The Movie Database (TMDB).';
+
+  @override
+  String get sourceCode => 'Исходный код';
+
+  @override
+  String get copyRepository => 'Копировать ссылку GitHub';
+
+  @override
+  String get linkCopied => 'Ссылка скопирована';
+
+  @override
+  String get linkCopyError => 'Не удалось скопировать ссылку.';
+
+  @override
+  String get componentLicenses => 'Лицензии компонентов';
 }

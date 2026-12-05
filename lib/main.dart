@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart'
+    show LicenseRegistry, LicenseEntryWithLineBreaks;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,6 +19,10 @@ import 'presentation/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    final license = await rootBundle.loadString('assets/licenses/lucide.txt');
+    yield LicenseEntryWithLineBreaks(['Lucide Clapperboard'], license);
+  });
   const useMockData = bool.fromEnvironment('USE_MOCK_DATA');
   final preferences = SharedPreferencesAsync();
   final settings = SharedPreferencesSettingsRepository(preferences);

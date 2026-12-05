@@ -2,6 +2,8 @@
 config:
   theme: neutral
   htmlLabels: false
+  flowchart:
+    wrappingWidth: 260
 ---
 flowchart TB
     A["Запуск приложения"] --> H["HomeScreen<br/>NavigationBar"]
@@ -11,3 +13,7 @@ flowchart TB
     C -->|выбор фильма| D["Подробности фильма<br/>MovieDetailsScreen"]
     F -->|выбор фильма| D
     D -.->|назад к исходной вкладке| H
+    S -->|сведения| A1["О приложении<br/>AboutScreen"]
+    A1 -->|лицензии| L["Лицензии<br/>LicensePage"]
+    L -.->|назад| A1
+    A1 -.->|назад| S

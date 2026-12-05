@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/entities/app_settings.dart';
 import '../bloc/settings/settings_cubit.dart';
 import '../localization.dart';
+import 'about_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -75,6 +76,18 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
               if (state.saving) const LinearProgressIndicator(),
+              const SizedBox(height: 24),
+              const Divider(),
+              ListTile(
+                key: const ValueKey('open-about'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.info_outline),
+                title: Text(l10n.about),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
+                ),
+              ),
             ],
           );
         },

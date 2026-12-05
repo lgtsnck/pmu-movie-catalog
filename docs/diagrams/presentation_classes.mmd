@@ -36,6 +36,15 @@ classDiagram
     class FavoritesCubit
     class SettingsCubit
     class SettingsScreen
+    class AboutScreen {
+        +String applicationName$
+        +String version$
+        +String repositoryUrl$
+        +String attribution$
+        -_copyRepository(context) Future~void~
+        +build(context) Widget
+    }
+    class LicensePage
     class AppLocalizations
     class SettingsRepository {
         <<interface>>
@@ -97,6 +106,9 @@ classDiagram
     _HomeScreenState ..> FavoritesScreen : tab
     _HomeScreenState ..> SettingsScreen : tab
     SettingsScreen ..> SettingsCubit : state and changes
+    SettingsScreen ..> AboutScreen : navigation
+    AboutScreen ..> AppLocalizations : strings
+    AboutScreen ..> LicensePage : showLicensePage
     FavoritesScreen ..> FavoritesCubit : state and retry
     FavoritesScreen ..> MovieCard : builds
     FavoritesScreen ..> MovieDetailsScreen : navigation

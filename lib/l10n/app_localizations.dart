@@ -380,6 +380,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TMDB access is not configured. Check the launch configuration or use USE_MOCK_DATA.'**
   String get configError;
+
+  /// No description provided for @about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get about;
+
+  /// No description provided for @aboutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile movie catalog'**
+  String get aboutDescription;
+
+  /// No description provided for @aboutCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Course project for Mobile Device Programming (UlSTU).'**
+  String get aboutCourse;
+
+  /// Application version displayed on the About screen
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @dataSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Data source'**
+  String get dataSource;
+
+  /// No description provided for @tmdbDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Movie information and images are provided by The Movie Database (TMDB).'**
+  String get tmdbDescription;
+
+  /// No description provided for @sourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get sourceCode;
+
+  /// No description provided for @copyRepository.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy GitHub link'**
+  String get copyRepository;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get linkCopied;
+
+  /// No description provided for @linkCopyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not copy the link.'**
+  String get linkCopyError;
+
+  /// No description provided for @componentLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Component licenses'**
+  String get componentLicenses;
 }
 
 class _AppLocalizationsDelegate

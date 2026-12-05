@@ -70,5 +70,24 @@
   "systemTheme": "System",
   "languageHint": "Changes the interface and the language of new TMDB requests. Saved movie titles remain as stored.",
   "settingsSaveError": "Could not save settings. Please try again.",
-  "configError": "TMDB access is not configured. Check the launch configuration or use USE_MOCK_DATA."
+  "configError": "TMDB access is not configured. Check the launch configuration or use USE_MOCK_DATA.",
+  "about": "About",
+  "aboutDescription": "Mobile movie catalog",
+  "aboutCourse": "Course project for Mobile Device Programming (UlSTU).",
+  "aboutVersion": "Version {version}",
+  "dataSource": "Data source",
+  "tmdbDescription": "Movie information and images are provided by The Movie Database (TMDB).",
+  "sourceCode": "Source code",
+  "copyRepository": "Copy GitHub link",
+  "linkCopied": "Link copied",
+  "linkCopyError": "Could not copy the link.",
+  "componentLicenses": "Component licenses",
+  "@aboutVersion": {
+    "description": "Application version displayed on the About screen",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }
