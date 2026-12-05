@@ -1,12 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:pmu_movie_catalog/presentation/screens/movie_details_screen.dart';
 import 'package:pmu_movie_catalog/data/repositories/mock_movie_repository.dart';
 import 'package:pmu_movie_catalog/presentation/movie_catalog_app.dart';
+import 'package:pmu_movie_catalog/presentation/screens/movie_details_screen.dart';
+import 'package:pmu_movie_catalog/data/repositories/shared_preferences_favorites_repository.dart';
 
-Future<void> _launch(WidgetTester tester) async {
+import 'support/fake_preferences.dart';
+
+Future<void> _launch(WidgetTester tester, {Map<String, String>? values}) async {
   await tester.pumpWidget(
-    MovieCatalogApp(repository: MockMovieRepository(), isMock: true),
+    MovieCatalogApp(
+      repository: MockMovieRepository(),
+      favoritesRepository: SharedPreferencesFavoritesRepository(
+        preferences: createPreferences(values ?? {}),
+        isMock: true,
+      ),
+      isMock: true,
+    ),
   );
   await tester.pumpAndSettle();
 }
@@ -23,39 +33,29 @@ void main() {
     tester,
   ) async {
     await _launch(tester);
-
     expect(find.text('Популярные фильмы'), findsOneWidget);
     expect(find.text('Sample movie 1'), findsOneWidget);
-
     await tester.tap(find.text('Sample movie 1'));
     await tester.pumpAndSettle();
-
     expect(find.byType(MovieDetailsScreen), findsOneWidget);
-
     final scrollable = find.descendant(
       of: find.byType(MovieDetailsScreen),
       matching: find.byType(Scrollable),
     );
-
     await tester.scrollUntilVisible(
       find.text('Sample genre'),
       200,
       scrollable: scrollable,
     );
-
     expect(find.text('Sample genre'), findsOneWidget);
-
     await tester.scrollUntilVisible(
       find.text('Synthetic movie description 1.'),
       200,
       scrollable: scrollable,
     );
-
     expect(find.text('Synthetic movie description 1.'), findsOneWidget);
-
     await tester.pageBack();
     await tester.pumpAndSettle();
-
     expect(find.text('Популярные фильмы'), findsOneWidget);
   });
 
@@ -99,5 +99,77 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Sample movie 21'), findsOneWidget);
+  });
+
+  testWidgets('favorites added in catalog can be removed from favorites tab', (
+    tester,
+  ) async {
+    await _launch(tester);
+    await tester.tap(find.byKey(const ValueKey('favorite-1')));
+    await tester.pumpAndSettle();
+    expect(find.text('Фильм добавлен в избранное'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('nav-favorites')));
+    await tester.pumpAndSettle();
+    expect(find.text('Sample movie 1'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('favorite-1')));
+    await tester.pumpAndSettle();
+    expect(find.text('В избранном пока нет фильмов.'), findsOneWidget);
+    expect(find.text('Фильм удалён из избранного'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('nav-catalog')));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('favorite-1')),
+        matching: find.byIcon(Icons.favorite_border),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('details favorite is reflected in the catalog', (tester) async {
+    await _launch(tester);
+    await tester.tap(find.text('Sample movie 1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('favorite-1')));
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('favorite-1')),
+        matching: find.byIcon(Icons.favorite),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('favorites survive a new app instance', (tester) async {
+    final values = <String, String>{};
+    await _launch(tester, values: values);
+    await tester.tap(find.byKey(const ValueKey('favorite-1')));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await _launch(tester, values: values);
+    await tester.tap(find.byKey(const ValueKey('nav-favorites')));
+    await tester.pumpAndSettle();
+    expect(find.text('Sample movie 1'), findsOneWidget);
+  });
+
+  testWidgets('switching tabs preserves the search query', (tester) async {
+    await _launch(tester);
+    await _search(tester, 'Sample movie 48');
+    await tester.tap(find.byKey(const ValueKey('nav-favorites')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('nav-catalog')));
+    await tester.pumpAndSettle();
+    expect(find.text('Результаты поиска'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey(48)),
+        matching: find.text('Sample movie 48'),
+      ),
+      findsOneWidget,
+    );
   });
 }

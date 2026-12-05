@@ -6,6 +6,7 @@ classDiagram
     direction TB
     class MovieCatalogApp {
         +MovieRepository repository
+        +FavoritesRepository favoritesRepository
         +bool isMock
         +VoidCallback? onDispose
     }
@@ -15,6 +16,23 @@ classDiagram
     }
     class AppTheme {
         +dark() ThemeData$
+    }
+    class HomeScreen {
+        +bool isMock
+    }
+    class _HomeScreenState {
+        -int _index
+        +build(context) Widget
+    }
+    class FavoritesScreen {
+        -_openMovie(context, movie) void
+    }
+    class FavoriteButton {
+        +Movie movie
+    }
+    class FavoritesCubit
+    class FavoritesRepository {
+        <<interface>>
     }
     class CatalogScreen {
         +bool isMock
@@ -59,7 +77,19 @@ classDiagram
     MovieCatalogApp --> MovieRepository : repository
     _MovieCatalogAppState ..> AppTheme : theme
     _MovieCatalogAppState ..> CatalogBloc : creates
-    _MovieCatalogAppState ..> CatalogScreen : home
+    _MovieCatalogAppState ..> HomeScreen : home
+    MovieCatalogApp --> FavoritesRepository : favoritesRepository
+    _MovieCatalogAppState ..> FavoritesCubit : creates
+    HomeScreen --> _HomeScreenState : createState
+    _HomeScreenState ..> CatalogScreen : tab
+    _HomeScreenState ..> FavoritesScreen : tab
+    FavoritesScreen ..> FavoritesCubit : state and retry
+    FavoritesScreen ..> MovieCard : builds
+    FavoritesScreen ..> MovieDetailsScreen : navigation
+    FavoritesScreen ..> MovieDetailsBloc : creates
+    MovieCard ..> FavoriteButton : action
+    MovieDetailsScreen ..> FavoriteButton : action
+    FavoriteButton ..> FavoritesCubit : toggle
     CatalogScreen --> _CatalogScreenState : createState
     _CatalogScreenState ..> CatalogBloc : events and states
     _CatalogScreenState ..> MovieCard : builds

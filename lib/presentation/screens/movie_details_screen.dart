@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/entities/movie_details.dart';
 import '../bloc/movie_details/movie_details_bloc.dart';
 import '../widgets/movie_artwork.dart';
+import '../widgets/favorite_button.dart';
 import '../widgets/status_panel.dart';
 
 class MovieDetailsScreen extends StatelessWidget {
@@ -22,6 +23,14 @@ class MovieDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+      actions: [
+        BlocBuilder<MovieDetailsBloc, MovieDetailsState>(
+          builder: (context, state) =>
+              state.status == MovieDetailsStatus.success
+              ? FavoriteButton(movie: state.details!.movie)
+              : const SizedBox.shrink(),
+        ),
+      ],
     ),
     body: SafeArea(
       child: BlocBuilder<MovieDetailsBloc, MovieDetailsState>(

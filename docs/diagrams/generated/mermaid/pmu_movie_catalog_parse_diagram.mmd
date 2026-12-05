@@ -43,6 +43,18 @@ classDiagram
     Future<MovieDetails> fetchDetails(movieId, language)
     MoviePage _paginate(List<Movie> movies, int page)
   }
+  class SharedPreferencesFavoritesRepository {
+    <<class>>
+    📁 shared_preferences_favorites_repository.dart
+    Future<T> _enqueue(Future<T> Function() action)
+    Future<List<Movie>> loadFavorites()
+    Future<void> addFavorite(Movie movie)
+    Future<void> removeFavorite(int movieId)
+    Future<List<Movie>> _read()
+    Future<void> _write(List<Movie> movies)
+    Map<String, Object?> _encode(Movie movie)
+    Movie _decode(Map<String, dynamic> json)
+  }
   class TmdbMovieRepository {
     <<class>>
     📁 tmdb_movie_repository.dart
@@ -159,6 +171,25 @@ classDiagram
     CatalogState copyWith(status, activity, movies, lastPage, failure)
     List<Object?> props()
   }
+  class FavoritesStatus {
+    <<enumeration>>
+    📁 favorites_cubit.dart
+  }
+  class FavoriteChange {
+    <<enumeration>>
+    📁 favorites_cubit.dart
+  }
+  class FavoritesState {
+    <<class>>
+    📁 favorites_cubit.dart
+    bool contains(int id)
+  }
+  class FavoritesCubit {
+    <<class>>
+    📁 favorites_cubit.dart
+    Future<void> load()
+    Future<FavoriteChange> toggle(Movie movie)
+  }
   class MovieDetailsBloc {
     <<class>>
     📁 movie_details_bloc.dart
@@ -210,6 +241,22 @@ classDiagram
     Widget build(BuildContext context)
     Widget _buildResults(BuildContext context, CatalogState state)
   }
+  class FavoritesScreen {
+    <<class>>
+    📁 favorites_screen.dart
+    void _openMovie(BuildContext context, Movie movie)
+    Widget build(BuildContext context)
+  }
+  class HomeScreen {
+    <<class>>
+    📁 home_screen.dart
+    State<HomeScreen> createState()
+  }
+  class _HomeScreenState {
+    <<class>>
+    📁 home_screen.dart
+    Widget build(BuildContext context)
+  }
   class MovieDetailsScreen {
     <<class>>
     📁 movie_details_screen.dart
@@ -224,6 +271,11 @@ classDiagram
     <<abstract>>
     📁 app_theme.dart
     ThemeData dark()
+  }
+  class FavoriteButton {
+    <<class>>
+    📁 favorite_button.dart
+    Widget build(BuildContext context)
   }
   class MovieArtwork {
     <<class>>
@@ -275,11 +327,21 @@ classDiagram
   CatalogState --> MovieFailureKind : uses
   CatalogState --> MoviePage : uses
   Exception <|.. MovieRepositoryException : implements
+  FavoriteButton --> Movie : uses
+  FavoritesCubit --> FavoriteChange : uses
+  FavoritesCubit --> FavoritesRepository : uses
+  FavoritesCubit --> Movie : uses
   FavoritesRepository --> Movie : uses
+  FavoritesRepository <|.. SharedPreferencesFavoritesRepository : implements
+  FavoritesScreen --> Movie : uses
+  FavoritesState --> FavoritesStatus : uses
+  FavoritesState --> Movie : uses
+  HomeScreen --> HomeScreen : uses
   MockMovieRepository --> Movie : uses
   MockMovieRepository --> MovieDetails : uses
   MockMovieRepository --> MoviePage : uses
   MovieCard --> Movie : uses
+  MovieCatalogApp --> FavoritesRepository : uses
   MovieCatalogApp --> MovieCatalogApp : uses
   MovieCatalogApp --> MovieRepository : uses
   MovieDetails --> Genre : uses
@@ -304,6 +366,7 @@ classDiagram
   MovieRepository <|.. MockMovieRepository : implements
   MovieRepository <|.. TmdbMovieRepository : implements
   MovieRepositoryException --> MovieFailureKind : uses
+  SharedPreferencesFavoritesRepository --> Movie : uses
   TmdbMovieDetailsDto --> TmdbGenreDto : uses
   TmdbMoviePageDto --> TmdbMovieDto : uses
   TmdbMovieRepository --> MovieDetails : uses

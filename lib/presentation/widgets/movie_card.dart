@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/movie.dart';
 import 'movie_artwork.dart';
+import 'favorite_button.dart';
 
 class MovieCard extends StatelessWidget {
   const MovieCard({required this.movie, required this.onTap, super.key});
@@ -68,7 +69,7 @@ class MovieCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right),
+              FavoriteButton(movie: movie),
             ],
           ),
         ),

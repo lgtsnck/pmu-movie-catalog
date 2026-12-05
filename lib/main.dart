@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/config/app_config.dart';
 import 'core/network/tmdb_client.dart';
 import 'data/datasources/tmdb_remote_data_source.dart';
 import 'data/repositories/mock_movie_repository.dart';
+import 'data/repositories/shared_preferences_favorites_repository.dart';
 import 'data/repositories/tmdb_movie_repository.dart';
 import 'presentation/movie_catalog_app.dart';
 import 'presentation/theme/app_theme.dart';
@@ -11,8 +13,18 @@ import 'presentation/theme/app_theme.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   const useMockData = bool.fromEnvironment('USE_MOCK_DATA');
+  final favorites = SharedPreferencesFavoritesRepository(
+    preferences: SharedPreferencesAsync(),
+    isMock: useMockData,
+  );
   if (useMockData) {
-    runApp(MovieCatalogApp(repository: MockMovieRepository(), isMock: true));
+    runApp(
+      MovieCatalogApp(
+        repository: MockMovieRepository(),
+        favoritesRepository: favorites,
+        isMock: true,
+      ),
+    );
     return;
   }
 
@@ -27,6 +39,7 @@ void main() {
   runApp(
     MovieCatalogApp(
       repository: TmdbMovieRepository(TmdbRemoteDataSource(client)),
+      favoritesRepository: favorites,
       onDispose: () => client.close(force: true),
     ),
   );

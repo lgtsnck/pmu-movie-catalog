@@ -1,0 +1,59 @@
+---
+config:
+  theme: neutral
+---
+classDiagram
+    direction TB
+    class FavoritesRepository {
+        <<interface>>
+        +loadFavorites() Future~MovieList~
+        +addFavorite(Movie movie) Future~void~
+        +removeFavorite(int movieId) Future~void~
+    }
+    class SharedPreferencesFavoritesRepository {
+        -SharedPreferencesAsync _preferences
+        -String _key
+        -Future~void~ _tail
+        -_enqueue(action) Future~T~
+        -_read() Future~MovieList~
+        -_write(movies) Future~void~
+        +loadFavorites() Future~MovieList~
+        +addFavorite(Movie movie) Future~void~
+        +removeFavorite(int movieId) Future~void~
+    }
+    class SharedPreferencesAsync
+    class FavoritesCubit {
+        -FavoritesRepository _repository
+        -bool _loading
+        +load() Future~void~
+        +toggle(Movie movie) Future~FavoriteChange~
+    }
+    class FavoritesState {
+        +FavoritesStatus status
+        +List~Movie~ movies
+        +bool busy
+        +contains(int id) bool
+    }
+    class FavoritesStatus {
+        <<enumeration>>
+        loading
+        ready
+        failure
+    }
+    class FavoriteChange {
+        <<enumeration>>
+        added
+        removed
+        failed
+        ignored
+    }
+    class Movie
+    SharedPreferencesFavoritesRepository ..|> FavoritesRepository
+    SharedPreferencesFavoritesRepository --> SharedPreferencesAsync
+    FavoritesCubit --> FavoritesRepository
+    FavoritesCubit ..> FavoritesState : emits
+    FavoritesCubit ..> FavoriteChange : returns
+    FavoritesState --> FavoritesStatus
+    FavoritesState --> "0..*" Movie : movies
+    FavoritesRepository ..> Movie
+    note for FavoritesRepository "MovieList обозначает List<Movie>"

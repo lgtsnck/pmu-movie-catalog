@@ -1,0 +1,38 @@
+---
+config:
+  theme: neutral
+---
+sequenceDiagram
+    actor U as Пользователь
+    participant UI as FavoriteButton
+    participant B as FavoritesCubit
+    participant R as FavoritesRepository
+    participant P as SharedPreferencesAsync
+    U->>UI: Нажимает на сердце
+    UI->>B: toggle(movie)
+    alt Коллекция готова, запись не выполняется
+        B-->>UI: busy = true
+        alt Фильм уже в избранном
+            B->>R: removeFavorite(movie.id)
+        else Фильм отсутствует в избранном
+            B->>R: addFavorite(movie)
+        end
+        alt Успешное чтение и запись
+            R->>P: getString(key)
+            P-->>R: JSON или null
+            Note over R: Изменение списка и сериализация
+            R->>P: setString(key, JSON)
+            P-->>R: Завершение записи
+            R-->>B: Завершение операции
+            B-->>UI: Новый список, busy = false
+            B-->>UI: added или removed
+            UI-->>U: Анимация и Snackbar
+        else Ошибка чтения или записи
+            R-->>B: Исключение
+            B-->>UI: Прежний список, busy = false
+            B-->>UI: failed
+            UI-->>U: Snackbar с ошибкой
+        end
+    else Операция недоступна
+        B-->>UI: ignored
+    end
