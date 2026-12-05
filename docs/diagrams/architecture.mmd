@@ -3,11 +3,12 @@ config:
   theme: neutral
 ---
 flowchart TB
-    A["Точка композиции<br/>планируется"]
-    P["Presentation<br/>BLoC<br/>UI — планируется"]
+    A["Точка композиции<br/>main.dart и MovieCatalogApp"]
+    P["Presentation<br/>UI и BLoC"]
     D["Domain<br/>сущности и контракты"]
-    R["Data<br/>сетевые DTO, мапперы, репозитории"]
+    R["Data<br/>DTO, мапперы, репозитории"]
     T["TMDB REST API"]
+    C["TMDB Image CDN"]
     S[("SharedPreferences")]
     M["Синтетические данные"]
     A -. создаёт .-> P
@@ -15,5 +16,6 @@ flowchart TB
     P -. зависит от .-> D
     R -. реализует контракты .-> D
     R -->|HTTPS| T
-    R -->|локальное хранение — планируется| S
+    P -->|изображения HTTPS| C
+    R -->|локальное хранение| S
     R -->|mock-репозиторий| M

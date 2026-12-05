@@ -52,6 +52,3 @@ docs/**
 
 # Local configuration
 config/**
-
-# Temporary Flutter demo
-lib/main.dart

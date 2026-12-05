@@ -95,6 +95,11 @@ classDiagram
     Future<MoviePage> searchMovies(query, page, language)
     Future<MovieDetails> fetchDetails(movieId, language)
   }
+  class _ConfigurationErrorApp {
+    <<class>>
+    📁 main.dart
+    Widget build(BuildContext context)
+  }
   class CatalogBloc {
     <<class>>
     📁 catalog_bloc.dart
@@ -177,6 +182,69 @@ classDiagram
     📁 movie_details_state.dart
     List<Object?> props()
   }
+  class MovieCatalogApp {
+    <<class>>
+    📁 movie_catalog_app.dart
+    State<MovieCatalogApp> createState()
+  }
+  class _MovieCatalogAppState {
+    <<class>>
+    📁 movie_catalog_app.dart
+    void dispose()
+    Widget build(BuildContext context)
+  }
+  class CatalogScreen {
+    <<class>>
+    📁 catalog_screen.dart
+    State<CatalogScreen> createState()
+  }
+  class _CatalogScreenState {
+    <<class>>
+    📁 catalog_screen.dart
+    void initState()
+    void dispose()
+    void _onScroll()
+    void _changeQuery(String value)
+    Future<void> _refresh()
+    void _openMovie(Movie movie, String language)
+    Widget build(BuildContext context)
+    Widget _buildResults(BuildContext context, CatalogState state)
+  }
+  class MovieDetailsScreen {
+    <<class>>
+    📁 movie_details_screen.dart
+    Widget build(BuildContext context)
+  }
+  class _DetailsContent {
+    <<class>>
+    📁 movie_details_screen.dart
+    Widget build(BuildContext context)
+  }
+  class AppTheme {
+    <<abstract>>
+    📁 app_theme.dart
+    ThemeData dark()
+  }
+  class MovieArtwork {
+    <<class>>
+    📁 movie_artwork.dart
+    Widget build(BuildContext context)
+  }
+  class _ArtworkPlaceholder {
+    <<class>>
+    📁 movie_artwork.dart
+    Widget build(BuildContext context)
+  }
+  class MovieCard {
+    <<class>>
+    📁 movie_card.dart
+    Widget build(BuildContext context)
+  }
+  class StatusPanel {
+    <<class>>
+    📁 status_panel.dart
+    Widget build(BuildContext context)
+  }
   class Exception {
     <<interface>>
     📁 dart:core
@@ -199,6 +267,7 @@ classDiagram
   CatalogEvent <|-- CatalogRefreshRequested : extends
   CatalogEvent <|-- CatalogStarted : extends
   CatalogEvent <|-- _SearchRequested : extends
+  CatalogScreen --> CatalogScreen : uses
   CatalogState --> CatalogActivity : uses
   CatalogState --> CatalogState : uses
   CatalogState --> CatalogStatus : uses
@@ -210,6 +279,9 @@ classDiagram
   MockMovieRepository --> Movie : uses
   MockMovieRepository --> MovieDetails : uses
   MockMovieRepository --> MoviePage : uses
+  MovieCard --> Movie : uses
+  MovieCatalogApp --> MovieCatalogApp : uses
+  MovieCatalogApp --> MovieRepository : uses
   MovieDetails --> Genre : uses
   MovieDetails --> Movie : uses
   MovieDetailsBloc --> MovieDetailsRequested : uses
@@ -240,3 +312,6 @@ classDiagram
   TmdbMovieRepository --> TmdbRemoteDataSource : uses
   TmdbRemoteDataSource --> TmdbMovieDetailsDto : uses
   TmdbRemoteDataSource --> TmdbMoviePageDto : uses
+  _CatalogScreenState --> CatalogState : uses
+  _CatalogScreenState --> Movie : uses
+  _DetailsContent --> MovieDetails : uses

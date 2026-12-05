@@ -4,14 +4,14 @@ config:
 ---
 sequenceDiagram
     actor U as Пользователь
-    participant UI as Presentation / UI
+    participant UI as CatalogScreen
+    participant A as MovieCatalogApp
     participant B as CatalogBloc
-    participant R as Data / MovieRepository implementation
+    participant R as MovieRepository
     participant API as TMDB API
-    Note over B,R: Контракт MovieRepository определён в Domain
-    Note over UI,API: Data и BLoC реализованы, UI проектируется
-    U->>UI: Открывает каталог
-    UI->>B: CatalogStarted
+    U->>A: Запускает приложение
+    A->>B: Создание BLoC и CatalogStarted
+    A->>UI: Отображение каталога
     B->>R: fetchPopular(page: 1, language)
     R->>API: GET /3/movie/popular
     API-->>R: JSON

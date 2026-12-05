@@ -1,0 +1,74 @@
+---
+config:
+  theme: neutral
+---
+classDiagram
+    direction TB
+    class MovieCatalogApp {
+        +MovieRepository repository
+        +bool isMock
+        +VoidCallback? onDispose
+    }
+    class _MovieCatalogAppState {
+        +build(context) Widget
+        +dispose() void
+    }
+    class AppTheme {
+        +dark() ThemeData$
+    }
+    class CatalogScreen {
+        +bool isMock
+    }
+    class _CatalogScreenState {
+        -TextEditingController _queryController
+        -ScrollController _scrollController
+        -_onScroll() void
+        -_changeQuery(value) void
+        -_refresh() Future~void~
+        -_openMovie(movie, language) void
+        -_buildResults(context, state) Widget
+    }
+    class MovieDetailsScreen {
+        +int movieId
+        +String language
+        +String title
+    }
+    class _DetailsContent {
+        +MovieDetails details
+    }
+    class MovieCard {
+        +Movie movie
+        +VoidCallback onTap
+    }
+    class MovieArtwork {
+        +String? path
+        +bool isBackdrop
+    }
+    class _ArtworkPlaceholder
+    class StatusPanel {
+        +String message
+        +IconData icon
+        +VoidCallback? onRetry
+    }
+    class CatalogBloc
+    class MovieDetailsBloc
+    class MovieRepository {
+        <<interface>>
+    }
+    MovieCatalogApp --> _MovieCatalogAppState : createState
+    MovieCatalogApp --> MovieRepository : repository
+    _MovieCatalogAppState ..> AppTheme : theme
+    _MovieCatalogAppState ..> CatalogBloc : creates
+    _MovieCatalogAppState ..> CatalogScreen : home
+    CatalogScreen --> _CatalogScreenState : createState
+    _CatalogScreenState ..> CatalogBloc : events and states
+    _CatalogScreenState ..> MovieCard : builds
+    _CatalogScreenState ..> StatusPanel : status
+    _CatalogScreenState ..> MovieDetailsScreen : navigation
+    _CatalogScreenState ..> MovieDetailsBloc : creates
+    MovieDetailsScreen ..> MovieDetailsBloc : states and retry
+    MovieDetailsScreen ..> _DetailsContent : details
+    MovieDetailsScreen ..> StatusPanel : status
+    MovieCard ..> MovieArtwork : poster
+    _DetailsContent ..> MovieArtwork : backdrop
+    MovieArtwork ..> _ArtworkPlaceholder : fallback
