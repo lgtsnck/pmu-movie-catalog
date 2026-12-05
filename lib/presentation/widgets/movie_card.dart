@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../localization.dart';
+
 import '../../domain/entities/movie.dart';
 import 'movie_artwork.dart';
 import 'favorite_button.dart';
@@ -57,10 +59,10 @@ class MovieCard extends StatelessWidget {
                       runSpacing: 4,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Text(year?.toString() ?? 'Год неизвестен'),
+                        Text(year?.toString() ?? context.l10n.unknownYear),
                         Text(
                           movie.voteCount == 0
-                              ? 'Без оценки'
+                              ? context.l10n.unrated
                               : '★ ${movie.voteAverage.toStringAsFixed(1)}',
                           style: TextStyle(color: theme.colorScheme.primary),
                         ),

@@ -7,6 +7,8 @@ classDiagram
     class MovieCatalogApp {
         +MovieRepository repository
         +FavoritesRepository favoritesRepository
+        +SettingsRepository settingsRepository
+        +AppSettings initialSettings
         +bool isMock
         +VoidCallback? onDispose
     }
@@ -16,6 +18,7 @@ classDiagram
     }
     class AppTheme {
         +dark() ThemeData$
+        +light() ThemeData$
     }
     class HomeScreen {
         +bool isMock
@@ -31,6 +34,12 @@ classDiagram
         +Movie movie
     }
     class FavoritesCubit
+    class SettingsCubit
+    class SettingsScreen
+    class AppLocalizations
+    class SettingsRepository {
+        <<interface>>
+    }
     class FavoritesRepository {
         <<interface>>
     }
@@ -80,9 +89,14 @@ classDiagram
     _MovieCatalogAppState ..> HomeScreen : home
     MovieCatalogApp --> FavoritesRepository : favoritesRepository
     _MovieCatalogAppState ..> FavoritesCubit : creates
+    _MovieCatalogAppState ..> SettingsCubit : creates and observes
+    _MovieCatalogAppState ..> AppLocalizations : locale
+    MovieCatalogApp --> SettingsRepository : settingsRepository
     HomeScreen --> _HomeScreenState : createState
     _HomeScreenState ..> CatalogScreen : tab
     _HomeScreenState ..> FavoritesScreen : tab
+    _HomeScreenState ..> SettingsScreen : tab
+    SettingsScreen ..> SettingsCubit : state and changes
     FavoritesScreen ..> FavoritesCubit : state and retry
     FavoritesScreen ..> MovieCard : builds
     FavoritesScreen ..> MovieDetailsScreen : navigation

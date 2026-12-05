@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../localization.dart';
+
 import '../../domain/entities/movie.dart';
 import '../../domain/repositories/movie_repository.dart';
 import '../bloc/catalog/catalog_bloc.dart';
@@ -104,14 +106,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
               textInputAction: TextInputAction.search,
               onSubmitted: (_) => FocusScope.of(context).unfocus(),
               decoration: InputDecoration(
-                hintText: 'Найти фильм',
+                hintText: context.l10n.searchHint,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: ValueListenableBuilder<TextEditingValue>(
                   valueListenable: _queryController,
                   builder: (context, value, child) => value.text.isEmpty
                       ? const SizedBox.shrink()
                       : IconButton(
-                          tooltip: 'Очистить поиск',
+                          tooltip: context.l10n.clearSearch,
                           icon: const Icon(Icons.clear),
                           onPressed: () {
                             _queryController.clear();
@@ -125,7 +127,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
           Expanded(
             child: BlocConsumer<CatalogBloc, CatalogState>(
               listenWhen: (previous, current) =>
-                  previous.query != current.query,
+                  previous.query != current.query ||
+                  previous.language != current.language,
               listener: (_, _) {
                 if (_scrollController.hasClients) _scrollController.jumpTo(0);
               },
@@ -138,7 +141,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 CatalogStatus.failure => Center(
                   child: StatusPanel(
                     icon: Icons.error_outline,
-                    message: movieFailureMessage(state.failure),
+                    message: movieFailureMessage(context, state.failure),
                     onRetry: () => context.read<CatalogBloc>().add(
                       const CatalogRefreshRequested(),
                     ),
@@ -174,21 +177,21 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 children: [
                   Text(
                     state.query.isEmpty
-                        ? 'Популярные фильмы'
-                        : 'Результаты поиска',
+                        ? context.l10n.popularMovies
+                        : context.l10n.searchResults,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 4),
-                  Text('Загружено: ${state.movies.length}'),
+                  Text(context.l10n.loadedCount(state.movies.length)),
                   if (state.activity == CatalogActivity.refreshing)
                     const LinearProgressIndicator(),
                   if (state.failure != null) ...[
                     const SizedBox(height: 8),
-                    Text(movieFailureMessage(state.failure)),
+                    Text(movieFailureMessage(context, state.failure)),
                     TextButton(
                       onPressed: () =>
                           bloc.add(const CatalogRefreshRequested()),
-                      child: const Text('Обновить список'),
+                      child: Text(context.l10n.refreshList),
                     ),
                   ],
                 ],
@@ -204,9 +207,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
             );
           }
           if (state.status == CatalogStatus.empty) {
-            return const StatusPanel(
+            return StatusPanel(
               icon: Icons.search_off,
-              message: 'Фильмы не найдены.',
+              message: context.l10n.noMovies,
             );
           }
           if (state.activity == CatalogActivity.loadingMore) {
@@ -223,15 +226,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     : null,
                 child: Text(
                   state.failure == null
-                      ? 'Загрузить ещё'
-                      : 'Повторить загрузку страницы',
+                      ? context.l10n.loadMore
+                      : context.l10n.retryPage,
                 ),
               ),
             );
           }
-          return const Padding(
-            padding: EdgeInsets.all(16),
-            child: Center(child: Text('Все доступные фильмы загружены')),
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Center(child: Text(context.l10n.allMoviesLoaded)),
           );
         },
       ),

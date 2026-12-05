@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../localization.dart';
+
 import '../../domain/entities/movie.dart';
 import '../../domain/repositories/movie_repository.dart';
 import '../bloc/catalog/catalog_bloc.dart';
@@ -33,7 +35,7 @@ class FavoritesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Избранное')),
+    appBar: AppBar(title: Text(context.l10n.favorites)),
     body: SafeArea(
       child: BlocBuilder<FavoritesCubit, FavoritesState>(
         builder: (context, state) => switch (state.status) {
@@ -43,16 +45,16 @@ class FavoritesScreen extends StatelessWidget {
           FavoritesStatus.failure => Center(
             child: StatusPanel(
               icon: Icons.error_outline,
-              message: 'Не удалось загрузить избранное.',
+              message: context.l10n.favoritesLoadError,
               onRetry: () => context.read<FavoritesCubit>().load(),
             ),
           ),
           FavoritesStatus.ready =>
             state.movies.isEmpty
-                ? const Center(
+                ? Center(
                     child: StatusPanel(
                       icon: Icons.favorite_border,
-                      message: 'В избранном пока нет фильмов.',
+                      message: context.l10n.favoritesEmpty,
                     ),
                   )
                 : ListView.builder(

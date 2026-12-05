@@ -1,21 +1,22 @@
 ---
 config:
   theme: neutral
+  htmlLabels: false
 ---
 flowchart TB
-    A["Точка композиции<br/>main.dart и MovieCatalogApp"]
-    P["Presentation<br/>UI и BLoC"]
-    D["Domain<br/>сущности и контракты"]
-    R["Data<br/>DTO, мапперы, репозитории"]
+    A["Точка композиции<br/>main.dart<br/>MovieCatalogApp"]
+    P["Presentation<br/>UI, BLoC и Cubit"]
+    D["Domain<br/>сущности<br/>и контракты"]
+    R["Data<br/>DTO, мапперы<br/>сетевые и локальные<br/>репозитории"]
     T["TMDB REST API"]
     C["TMDB Image CDN"]
     S[("SharedPreferencesAsync")]
-    M["Синтетические данные"]
+    M["Синтетические<br/>данные"]
     A -. создаёт .-> P
     A -. создаёт .-> R
     P -. зависит от .-> D
     R -. реализует контракты .-> D
     R -->|HTTPS| T
     P -->|изображения HTTPS| C
-    R -->|локальное хранение| S
+    R -->|избранное и настройки| S
     R -->|mock-репозиторий| M

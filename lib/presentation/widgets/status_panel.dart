@@ -1,20 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../localization.dart';
+
 import '../../domain/errors/movie_repository_exception.dart';
 
-/// Temporary Russian copy, to be migrated to generated localizations.
-String movieFailureMessage(MovieFailureKind? failure) => switch (failure) {
-  MovieFailureKind.network => 'Нет соединения с сервером.',
-  MovieFailureKind.timeout => 'Сервер не ответил вовремя.',
-  MovieFailureKind.unauthorized => 'Не удалось авторизоваться в TMDB.',
-  MovieFailureKind.forbidden => 'Доступ к данным ограничен.',
-  MovieFailureKind.notFound => 'Фильм не найден.',
-  MovieFailureKind.rateLimited => 'Слишком много запросов. Повторите позже.',
-  MovieFailureKind.server => 'Сервис временно недоступен.',
-  MovieFailureKind.invalidResponse => 'Получен некорректный ответ сервера.',
-  MovieFailureKind.cancelled => 'Запрос отменён.',
-  MovieFailureKind.unexpected || null => 'Не удалось загрузить данные.',
-};
+/// Maps domain failures to localized messages.
+String movieFailureMessage(BuildContext context, MovieFailureKind? failure) =>
+    switch (failure) {
+      MovieFailureKind.network => context.l10n.networkError,
+      MovieFailureKind.timeout => context.l10n.timeoutError,
+      MovieFailureKind.unauthorized => context.l10n.unauthorizedError,
+      MovieFailureKind.forbidden => context.l10n.forbiddenError,
+      MovieFailureKind.notFound => context.l10n.notFoundError,
+      MovieFailureKind.rateLimited => context.l10n.rateLimitError,
+      MovieFailureKind.server => context.l10n.serverError,
+      MovieFailureKind.invalidResponse => context.l10n.invalidResponseError,
+      MovieFailureKind.cancelled => context.l10n.cancelledError,
+      MovieFailureKind.unexpected || null => context.l10n.unexpectedError,
+    };
 
 class StatusPanel extends StatelessWidget {
   const StatusPanel({
@@ -39,7 +42,7 @@ class StatusPanel extends StatelessWidget {
         Text(message, textAlign: TextAlign.center),
         if (onRetry != null) ...[
           const SizedBox(height: 12),
-          FilledButton(onPressed: onRetry, child: const Text('Повторить')),
+          FilledButton(onPressed: onRetry, child: Text(context.l10n.retry)),
         ],
       ],
     ),

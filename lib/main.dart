@@ -6,15 +6,28 @@ import 'core/network/tmdb_client.dart';
 import 'data/datasources/tmdb_remote_data_source.dart';
 import 'data/repositories/mock_movie_repository.dart';
 import 'data/repositories/shared_preferences_favorites_repository.dart';
+import 'data/repositories/shared_preferences_settings_repository.dart';
 import 'data/repositories/tmdb_movie_repository.dart';
+import 'domain/entities/app_settings.dart';
+import 'l10n/app_localizations.dart';
+import 'presentation/localization.dart';
 import 'presentation/movie_catalog_app.dart';
 import 'presentation/theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   const useMockData = bool.fromEnvironment('USE_MOCK_DATA');
+  final preferences = SharedPreferencesAsync();
+  final settings = SharedPreferencesSettingsRepository(preferences);
+  AppSettings initial;
+  try {
+    initial = await settings.load();
+  } catch (_) {
+    initial = const AppSettings();
+    debugPrint('Could not read application settings; using defaults.');
+  }
   final favorites = SharedPreferencesFavoritesRepository(
-    preferences: SharedPreferencesAsync(),
+    preferences: preferences,
     isMock: useMockData,
   );
   if (useMockData) {
@@ -22,17 +35,18 @@ void main() {
       MovieCatalogApp(
         repository: MockMovieRepository(),
         favoritesRepository: favorites,
+        settingsRepository: settings,
+        initialSettings: initial,
         isMock: true,
       ),
     );
     return;
   }
-
   final AppConfig config;
   try {
     config = AppConfig.fromEnvironment();
   } on ArgumentError {
-    runApp(const _ConfigurationErrorApp());
+    runApp(_ConfigurationErrorApp(settings: initial));
     return;
   }
   final client = createTmdbClient(config);
@@ -40,27 +54,41 @@ void main() {
     MovieCatalogApp(
       repository: TmdbMovieRepository(TmdbRemoteDataSource(client)),
       favoritesRepository: favorites,
+      settingsRepository: settings,
+      initialSettings: initial,
       onDispose: () => client.close(force: true),
     ),
   );
 }
 
 class _ConfigurationErrorApp extends StatelessWidget {
-  const _ConfigurationErrorApp();
+  const _ConfigurationErrorApp({required this.settings});
+
+  final AppSettings settings;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: AppTheme.dark(),
-    home: const Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: EdgeInsets.all(24),
-            child: Text(
-              'Не настроен доступ к TMDB. Проверьте конфигурацию запуска '
-              'или используйте тестовый режим USE_MOCK_DATA.',
-              textAlign: TextAlign.center,
+    theme: AppTheme.light(),
+    darkTheme: AppTheme.dark(),
+    themeMode: switch (settings.appearance) {
+      AppAppearance.dark => ThemeMode.dark,
+      AppAppearance.light => ThemeMode.light,
+      AppAppearance.system => ThemeMode.system,
+    },
+    locale: Locale(settings.language.localeCode),
+    localizationsDelegates: appLocalizationDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Builder(
+      builder: (context) => Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                context.l10n.configError,
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
         ),

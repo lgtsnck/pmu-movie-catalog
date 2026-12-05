@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../localization.dart';
 import 'catalog_screen.dart';
 import 'favorites_screen.dart';
+import 'settings_screen.dart';
 
 /// Keeps the catalog state and scroll position when switching tabs.
 class HomeScreen extends StatefulWidget {
@@ -23,6 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         CatalogScreen(isMock: widget.isMock),
         const FavoritesScreen(),
+        const SettingsScreen(),
       ],
     ),
     bottomNavigationBar: NavigationBar(
@@ -31,18 +34,24 @@ class _HomeScreenState extends State<HomeScreen> {
         FocusScope.of(context).unfocus();
         setState(() => _index = index);
       },
-      destinations: const [
+      destinations: [
         NavigationDestination(
-          key: ValueKey('nav-catalog'),
-          icon: Icon(Icons.movie_outlined),
-          selectedIcon: Icon(Icons.movie),
-          label: 'Каталог',
+          key: const ValueKey('nav-catalog'),
+          icon: const Icon(Icons.movie_outlined),
+          selectedIcon: const Icon(Icons.movie),
+          label: context.l10n.catalog,
         ),
         NavigationDestination(
-          key: ValueKey('nav-favorites'),
-          icon: Icon(Icons.favorite_border),
-          selectedIcon: Icon(Icons.favorite),
-          label: 'Избранное',
+          key: const ValueKey('nav-favorites'),
+          icon: const Icon(Icons.favorite_border),
+          selectedIcon: const Icon(Icons.favorite),
+          label: context.l10n.favorites,
+        ),
+        NavigationDestination(
+          key: const ValueKey('nav-settings'),
+          icon: const Icon(Icons.settings_outlined),
+          selectedIcon: const Icon(Icons.settings),
+          label: context.l10n.settings,
         ),
       ],
     ),

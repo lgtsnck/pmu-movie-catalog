@@ -1,0 +1,74 @@
+{
+  "@@locale": "en",
+  "catalog": "Catalog",
+  "favorites": "Favorites",
+  "settings": "Settings",
+  "searchHint": "Find a movie",
+  "clearSearch": "Clear search",
+  "popularMovies": "Popular movies",
+  "searchResults": "Search results",
+  "loadedCount": "Loaded: {count}",
+  "@loadedCount": {
+    "description": "loadedCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "refreshList": "Refresh list",
+  "noMovies": "No movies found.",
+  "loadMore": "Load more",
+  "retryPage": "Retry loading page",
+  "allMoviesLoaded": "All available movies loaded",
+  "favoritesLoadError": "Could not load favorites.",
+  "favoritesEmpty": "No favorite movies yet.",
+  "unknownYear": "Unknown year",
+  "unrated": "Not rated",
+  "runtimeMinutes": "{count} min",
+  "@runtimeMinutes": {
+    "description": "runtimeMinutes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voteCount": "Votes: {count}",
+  "@voteCount": {
+    "description": "voteCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overview": "Overview",
+  "noOverview": "No overview available.",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "favoriteAdded": "Movie added to favorites",
+  "favoriteRemoved": "Movie removed from favorites",
+  "favoriteSaveError": "Could not save favorites. Please try again.",
+  "networkError": "No connection to the server.",
+  "timeoutError": "The server did not respond in time.",
+  "unauthorizedError": "Could not authenticate with TMDB.",
+  "forbiddenError": "Access to data is restricted.",
+  "notFoundError": "Movie not found.",
+  "rateLimitError": "Too many requests. Try again later.",
+  "serverError": "The service is temporarily unavailable.",
+  "invalidResponseError": "Invalid server response.",
+  "cancelledError": "Request cancelled.",
+  "unexpectedError": "Could not load data.",
+  "retry": "Retry",
+  "language": "Language",
+  "appearance": "Appearance",
+  "russian": "Русский",
+  "english": "English",
+  "lightTheme": "Light",
+  "darkTheme": "Dark",
+  "systemTheme": "System",
+  "languageHint": "Changes the interface and the language of new TMDB requests. Saved movie titles remain as stored.",
+  "settingsSaveError": "Could not save settings. Please try again.",
+  "configError": "TMDB access is not configured. Check the launch configuration or use USE_MOCK_DATA."
+}

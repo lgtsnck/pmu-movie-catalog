@@ -1,0 +1,13 @@
+---
+config:
+  theme: neutral
+  htmlLabels: false
+---
+flowchart TB
+    A["Запуск приложения"] --> H["HomeScreen<br/>NavigationBar"]
+    H --- C["Каталог<br/>CatalogScreen"]
+    H --- F["Избранное<br/>FavoritesScreen"]
+    H --- S["Настройки<br/>SettingsScreen"]
+    C -->|выбор фильма| D["Подробности фильма<br/>MovieDetailsScreen"]
+    F -->|выбор фильма| D
+    D -.->|назад к исходной вкладке| H

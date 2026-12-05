@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../localization.dart';
+
 import '../../domain/entities/movie.dart';
 import '../bloc/favorites/favorites_cubit.dart';
 
@@ -17,12 +19,15 @@ class FavoriteButton extends StatelessWidget {
       final selected = state.contains(movie.id);
       return IconButton(
         key: ValueKey('favorite-${movie.id}'),
-        tooltip: selected ? 'Удалить из избранного' : 'Добавить в избранное',
+        tooltip: selected
+            ? context.l10n.removeFavorite
+            : context.l10n.addFavorite,
         onPressed: state.status == FavoritesStatus.ready && !state.busy
             ? () async {
                 // Capture the messenger before awaiting. A favorite card can
                 // disappear from the widget tree as a result of this operation.
                 final messenger = ScaffoldMessenger.of(context);
+                final l10n = context.l10n;
                 final result = await context.read<FavoritesCubit>().toggle(
                   movie,
                 );
@@ -30,10 +35,9 @@ class FavoriteButton extends StatelessWidget {
                   return;
                 }
                 final message = switch (result) {
-                  FavoriteChange.added => 'Фильм добавлен в избранное',
-                  FavoriteChange.removed => 'Фильм удалён из избранного',
-                  FavoriteChange.failed =>
-                    'Не удалось сохранить избранное. Повторите попытку.',
+                  FavoriteChange.added => l10n.favoriteAdded,
+                  FavoriteChange.removed => l10n.favoriteRemoved,
+                  FavoriteChange.failed => l10n.favoriteSaveError,
                   FavoriteChange.ignored => '',
                 };
                 messenger.hideCurrentSnackBar();

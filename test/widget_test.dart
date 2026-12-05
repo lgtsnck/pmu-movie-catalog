@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pmu_movie_catalog/data/repositories/shared_preferences_settings_repository.dart';
+import 'package:pmu_movie_catalog/presentation/bloc/catalog/catalog_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pmu_movie_catalog/data/repositories/mock_movie_repository.dart';
 import 'package:pmu_movie_catalog/presentation/movie_catalog_app.dart';
@@ -8,13 +11,17 @@ import 'package:pmu_movie_catalog/data/repositories/shared_preferences_favorites
 import 'support/fake_preferences.dart';
 
 Future<void> _launch(WidgetTester tester, {Map<String, String>? values}) async {
+  final prefs = createPreferences(values ?? {});
+  final settings = SharedPreferencesSettingsRepository(prefs);
   await tester.pumpWidget(
     MovieCatalogApp(
       repository: MockMovieRepository(),
       favoritesRepository: SharedPreferencesFavoritesRepository(
-        preferences: createPreferences(values ?? {}),
+        preferences: prefs,
         isMock: true,
       ),
+      settingsRepository: settings,
+      initialSettings: await settings.load(),
       isMock: true,
     ),
   );
@@ -54,7 +61,7 @@ void main() {
       scrollable: scrollable,
     );
     expect(find.text('Synthetic movie description 1.'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text('Популярные фильмы'), findsOneWidget);
   });
@@ -132,7 +139,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('favorite-1')));
     await tester.pumpAndSettle();
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(
       find.descendant(
@@ -170,6 +177,61 @@ void main() {
         matching: find.text('Sample movie 48'),
       ),
       findsOneWidget,
+    );
+  });
+
+  testWidgets('language change updates interface and API language', (
+    tester,
+  ) async {
+    await _launch(tester);
+    await tester.tap(find.byKey(const ValueKey('nav-settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('language-english')));
+    await tester.pumpAndSettle();
+    expect(find.text('Appearance'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('nav-catalog')));
+    await tester.pumpAndSettle();
+    expect(find.text('Popular movies'), findsOneWidget);
+    final context = tester.element(
+      find.byKey(const ValueKey('catalog-search')),
+    );
+    expect(context.read<CatalogBloc>().state.language, 'en-US');
+  });
+
+  testWidgets('light theme is applied and settings survive restart', (
+    tester,
+  ) async {
+    final values = <String, String>{};
+    await _launch(tester, values: values);
+    await tester.tap(find.byKey(const ValueKey('nav-settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('theme-light')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('language-english')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.light,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await _launch(tester, values: values);
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.light,
+    );
+    expect(find.text('Popular movies'), findsOneWidget);
+  });
+
+  testWidgets('system theme selection is applied', (tester) async {
+    await _launch(tester);
+    await tester.tap(find.byKey(const ValueKey('nav-settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('theme-system')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.system,
     );
   });
 }

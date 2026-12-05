@@ -55,6 +55,12 @@ classDiagram
     Map<String, Object?> _encode(Movie movie)
     Movie _decode(Map<String, dynamic> json)
   }
+  class SharedPreferencesSettingsRepository {
+    <<class>>
+    📁 shared_preferences_settings_repository.dart
+    Future<AppSettings> load()
+    Future<void> save(AppSettings settings)
+  }
   class TmdbMovieRepository {
     <<class>>
     📁 tmdb_movie_repository.dart
@@ -64,6 +70,19 @@ classDiagram
     void _validatePage(int page)
     Future<T> _load(Future<T> Function() action)
     MovieRepositoryException _mapDioError(DioException error)
+  }
+  class AppLanguage {
+    <<enumeration>>
+    📁 app_settings.dart
+  }
+  class AppAppearance {
+    <<enumeration>>
+    📁 app_settings.dart
+  }
+  class AppSettings {
+    <<class>>
+    📁 app_settings.dart
+    AppSettings copyWith(language, appearance)
   }
   class Genre {
     <<class>>
@@ -106,6 +125,173 @@ classDiagram
     Future<MoviePage> fetchPopular(page, language)
     Future<MoviePage> searchMovies(query, page, language)
     Future<MovieDetails> fetchDetails(movieId, language)
+  }
+  class SettingsRepository {
+    <<interface>>
+    📁 settings_repository.dart
+    Future<AppSettings> load()
+    Future<void> save(AppSettings settings)
+  }
+  class AppLocalizations {
+    <<abstract>>
+    📁 app_localizations.dart
+    AppLocalizations of(BuildContext context)
+    String catalog()
+    String favorites()
+    String settings()
+    String searchHint()
+    String clearSearch()
+    String popularMovies()
+    String searchResults()
+    String loadedCount(int count)
+    String refreshList()
+    String noMovies()
+    String loadMore()
+    String retryPage()
+    String allMoviesLoaded()
+    String favoritesLoadError()
+    String favoritesEmpty()
+    String unknownYear()
+    String unrated()
+    String runtimeMinutes(int count)
+    String voteCount(int count)
+    String overview()
+    String noOverview()
+    String addFavorite()
+    String removeFavorite()
+    String favoriteAdded()
+    String favoriteRemoved()
+    String favoriteSaveError()
+    String networkError()
+    String timeoutError()
+    String unauthorizedError()
+    String forbiddenError()
+    String notFoundError()
+    String rateLimitError()
+    String serverError()
+    String invalidResponseError()
+    String cancelledError()
+    String unexpectedError()
+    String retry()
+    String language()
+    String appearance()
+    String russian()
+    String english()
+    String lightTheme()
+    String darkTheme()
+    String systemTheme()
+    String languageHint()
+    String settingsSaveError()
+    String configError()
+  }
+  class _AppLocalizationsDelegate {
+    <<class>>
+    📁 app_localizations.dart
+    Future<AppLocalizations> load(Locale locale)
+    bool isSupported(Locale locale)
+    bool shouldReload(_AppLocalizationsDelegate old)
+  }
+  class AppLocalizationsEn {
+    <<class>>
+    📁 app_localizations_en.dart
+    String catalog()
+    String favorites()
+    String settings()
+    String searchHint()
+    String clearSearch()
+    String popularMovies()
+    String searchResults()
+    String loadedCount(int count)
+    String refreshList()
+    String noMovies()
+    String loadMore()
+    String retryPage()
+    String allMoviesLoaded()
+    String favoritesLoadError()
+    String favoritesEmpty()
+    String unknownYear()
+    String unrated()
+    String runtimeMinutes(int count)
+    String voteCount(int count)
+    String overview()
+    String noOverview()
+    String addFavorite()
+    String removeFavorite()
+    String favoriteAdded()
+    String favoriteRemoved()
+    String favoriteSaveError()
+    String networkError()
+    String timeoutError()
+    String unauthorizedError()
+    String forbiddenError()
+    String notFoundError()
+    String rateLimitError()
+    String serverError()
+    String invalidResponseError()
+    String cancelledError()
+    String unexpectedError()
+    String retry()
+    String language()
+    String appearance()
+    String russian()
+    String english()
+    String lightTheme()
+    String darkTheme()
+    String systemTheme()
+    String languageHint()
+    String settingsSaveError()
+    String configError()
+  }
+  class AppLocalizationsRu {
+    <<class>>
+    📁 app_localizations_ru.dart
+    String catalog()
+    String favorites()
+    String settings()
+    String searchHint()
+    String clearSearch()
+    String popularMovies()
+    String searchResults()
+    String loadedCount(int count)
+    String refreshList()
+    String noMovies()
+    String loadMore()
+    String retryPage()
+    String allMoviesLoaded()
+    String favoritesLoadError()
+    String favoritesEmpty()
+    String unknownYear()
+    String unrated()
+    String runtimeMinutes(int count)
+    String voteCount(int count)
+    String overview()
+    String noOverview()
+    String addFavorite()
+    String removeFavorite()
+    String favoriteAdded()
+    String favoriteRemoved()
+    String favoriteSaveError()
+    String networkError()
+    String timeoutError()
+    String unauthorizedError()
+    String forbiddenError()
+    String notFoundError()
+    String rateLimitError()
+    String serverError()
+    String invalidResponseError()
+    String cancelledError()
+    String unexpectedError()
+    String retry()
+    String language()
+    String appearance()
+    String russian()
+    String english()
+    String lightTheme()
+    String darkTheme()
+    String systemTheme()
+    String languageHint()
+    String settingsSaveError()
+    String configError()
   }
   class _ConfigurationErrorApp {
     <<class>>
@@ -213,6 +399,17 @@ classDiagram
     📁 movie_details_state.dart
     List<Object?> props()
   }
+  class SettingsState {
+    <<class>>
+    📁 settings_cubit.dart
+  }
+  class SettingsCubit {
+    <<class>>
+    📁 settings_cubit.dart
+    Future<void> setLanguage(AppLanguage language)
+    Future<void> setAppearance(AppAppearance appearance)
+    Future<void> _save(AppSettings next)
+  }
   class MovieCatalogApp {
     <<class>>
     📁 movie_catalog_app.dart
@@ -267,10 +464,17 @@ classDiagram
     📁 movie_details_screen.dart
     Widget build(BuildContext context)
   }
+  class SettingsScreen {
+    <<class>>
+    📁 settings_screen.dart
+    Widget build(BuildContext context)
+  }
   class AppTheme {
     <<abstract>>
     📁 app_theme.dart
     ThemeData dark()
+    ThemeData light()
+    ThemeData _build(Brightness brightness)
   }
   class FavoriteButton {
     <<class>>
@@ -302,6 +506,12 @@ classDiagram
     📁 dart:core
   }
 
+  AppLocalizations --> AppLocalizations : uses
+  AppLocalizations <|-- AppLocalizationsEn : extends
+  AppLocalizations <|-- AppLocalizationsRu : extends
+  AppSettings --> AppAppearance : uses
+  AppSettings --> AppLanguage : uses
+  AppSettings --> AppSettings : uses
   CatalogBloc --> CatalogLanguageChanged : uses
   CatalogBloc --> CatalogNextPageRequested : uses
   CatalogBloc --> CatalogQueryChanged : uses
@@ -341,9 +551,11 @@ classDiagram
   MockMovieRepository --> MovieDetails : uses
   MockMovieRepository --> MoviePage : uses
   MovieCard --> Movie : uses
+  MovieCatalogApp --> AppSettings : uses
   MovieCatalogApp --> FavoritesRepository : uses
   MovieCatalogApp --> MovieCatalogApp : uses
   MovieCatalogApp --> MovieRepository : uses
+  MovieCatalogApp --> SettingsRepository : uses
   MovieDetails --> Genre : uses
   MovieDetails --> Movie : uses
   MovieDetailsBloc --> MovieDetailsRequested : uses
@@ -366,7 +578,15 @@ classDiagram
   MovieRepository <|.. MockMovieRepository : implements
   MovieRepository <|.. TmdbMovieRepository : implements
   MovieRepositoryException --> MovieFailureKind : uses
+  SettingsCubit --> AppAppearance : uses
+  SettingsCubit --> AppLanguage : uses
+  SettingsCubit --> AppSettings : uses
+  SettingsCubit --> SettingsRepository : uses
+  SettingsRepository --> AppSettings : uses
+  SettingsRepository <|.. SharedPreferencesSettingsRepository : implements
+  SettingsState --> AppSettings : uses
   SharedPreferencesFavoritesRepository --> Movie : uses
+  SharedPreferencesSettingsRepository --> AppSettings : uses
   TmdbMovieDetailsDto --> TmdbGenreDto : uses
   TmdbMoviePageDto --> TmdbMovieDto : uses
   TmdbMovieRepository --> MovieDetails : uses
@@ -375,6 +595,9 @@ classDiagram
   TmdbMovieRepository --> TmdbRemoteDataSource : uses
   TmdbRemoteDataSource --> TmdbMovieDetailsDto : uses
   TmdbRemoteDataSource --> TmdbMoviePageDto : uses
+  _AppLocalizationsDelegate --> AppLocalizations : uses
+  _AppLocalizationsDelegate --> _AppLocalizationsDelegate : uses
   _CatalogScreenState --> CatalogState : uses
   _CatalogScreenState --> Movie : uses
+  _ConfigurationErrorApp --> AppSettings : uses
   _DetailsContent --> MovieDetails : uses

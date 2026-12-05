@@ -1,0 +1,33 @@
+---
+config:
+  theme: neutral
+---
+sequenceDiagram
+    actor U as Пользователь
+    participant UI as SettingsScreen
+    participant C as SettingsCubit
+    participant R as SettingsRepository
+    participant S as SharedPreferencesAsync
+    participant A as MovieCatalogApp
+    participant B as CatalogBloc
+    participant V as CatalogScreen
+    U->>UI: Выбор языка
+    UI->>C: setLanguage(language)
+    C-->>UI: saving = true
+    C->>R: save(settings)
+    R->>S: setString(app_settings_v1, JSON)
+    alt Запись успешна
+        S-->>R: Завершение
+        R-->>C: Завершение
+        C-->>UI: Новые настройки
+        C-->>A: Новое состояние
+        A->>A: Обновление Locale
+        A->>B: CatalogLanguageChanged(apiCode)
+        Note over B: Загрузка первой страницы с текущим запросом
+        B-->>V: Состояние каталога с данными
+    else Ошибка записи
+        S-->>R: Исключение
+        R-->>C: Исключение
+        C-->>UI: Прежние настройки и failed
+        UI-->>U: Сообщение об ошибке
+    end

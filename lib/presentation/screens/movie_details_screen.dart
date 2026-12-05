@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../localization.dart';
+
 import '../../domain/entities/movie_details.dart';
 import '../bloc/movie_details/movie_details_bloc.dart';
 import '../widgets/movie_artwork.dart';
@@ -22,7 +24,13 @@ class MovieDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+      title: BlocBuilder<MovieDetailsBloc, MovieDetailsState>(
+        builder: (context, state) => Text(
+          state.details?.movie.title ?? title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       actions: [
         BlocBuilder<MovieDetailsBloc, MovieDetailsState>(
           builder: (context, state) =>
@@ -40,7 +48,7 @@ class MovieDetailsScreen extends StatelessWidget {
           MovieDetailsStatus.failure => Center(
             child: StatusPanel(
               icon: Icons.error_outline,
-              message: movieFailureMessage(state.failure),
+              message: movieFailureMessage(context, state.failure),
               onRetry: () => context.read<MovieDetailsBloc>().add(
                 MovieDetailsRequested(movieId: movieId, language: language),
               ),
@@ -92,16 +100,16 @@ class _DetailsContent extends StatelessWidget {
           children: [
             if (year != null) Chip(label: Text('$year')),
             if (runtime != null && runtime > 0)
-              Chip(label: Text('$runtime мин')),
+              Chip(label: Text(context.l10n.runtimeMinutes(runtime))),
             Chip(
               label: Text(
                 movie.voteCount == 0
-                    ? 'Без оценки'
+                    ? context.l10n.unrated
                     : '★ ${movie.voteAverage.toStringAsFixed(1)} / 10',
               ),
             ),
             if (movie.voteCount > 0)
-              Chip(label: Text('Голосов: ${movie.voteCount}')),
+              Chip(label: Text(context.l10n.voteCount(movie.voteCount))),
           ],
         ),
         if (details.genres.isNotEmpty) ...[
@@ -115,11 +123,11 @@ class _DetailsContent extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 24),
-        Text('Описание', style: theme.textTheme.titleLarge),
+        Text(context.l10n.overview, style: theme.textTheme.titleLarge),
         const SizedBox(height: 10),
         Text(
           movie.overview.trim().isEmpty
-              ? 'Описание отсутствует.'
+              ? context.l10n.noOverview
               : movie.overview,
           style: theme.textTheme.bodyLarge,
         ),

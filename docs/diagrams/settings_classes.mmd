@@ -1,0 +1,59 @@
+---
+config:
+  theme: neutral
+---
+classDiagram
+    direction TB
+    class AppSettings {
+        +AppLanguage language
+        +AppAppearance appearance
+        +copyWith(language, appearance) AppSettings
+    }
+    class AppLanguage {
+        <<enumeration>>
+        russian
+        english
+        +String localeCode
+        +String apiCode
+    }
+    class AppAppearance {
+        <<enumeration>>
+        dark
+        light
+        system
+    }
+    class SettingsRepository {
+        <<interface>>
+        +load() Future~AppSettings~
+        +save(AppSettings settings) Future~void~
+    }
+    class SharedPreferencesSettingsRepository {
+        -SharedPreferencesAsync _preferences
+        +String storageKey$
+        +load() Future~AppSettings~
+        +save(AppSettings settings) Future~void~
+    }
+    class SharedPreferencesAsync
+    class SettingsState {
+        +AppSettings settings
+        +bool saving
+        +bool failed
+    }
+    class SettingsCubit {
+        -SettingsRepository _repository
+        +setLanguage(AppLanguage language) Future~void~
+        +setAppearance(AppAppearance appearance) Future~void~
+        -_save(AppSettings next) Future~void~
+    }
+    class SettingsScreen
+    class MovieCatalogApp
+    AppSettings --> AppLanguage
+    AppSettings --> AppAppearance
+    SettingsRepository ..> AppSettings
+    SettingsRepository <|.. SharedPreferencesSettingsRepository
+    SharedPreferencesSettingsRepository --> SharedPreferencesAsync
+    SettingsCubit --> SettingsRepository
+    SettingsCubit ..> SettingsState : emits
+    SettingsState --> AppSettings
+    SettingsScreen ..> SettingsCubit
+    MovieCatalogApp ..> SettingsCubit
